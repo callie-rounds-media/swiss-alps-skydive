@@ -203,6 +203,11 @@
   .stat{border-top:1px solid var(--faint);padding-top:18px}
   .stat b{display:block;font-weight:200;font-size:clamp(30px,4.4vw,68px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
   .stat>span{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .ig{position:relative;margin:0 0 0 auto;width:100%;max-width:420px;aspect-ratio:1/0.97;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .ig iframe{width:100%;height:100%;border:0;display:block}
+  .igfallback{display:none}
+  .iglink{text-decoration:none;border-bottom:1px solid rgba(169,211,239,.45)}
+  .iglink:hover{border-bottom-color:#a9d3ef}
   .real{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-height:66vh;margin-left:auto;width:100%;max-width:400px}
   .real img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.1);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
   .in .real img{transform:scale(1)}
@@ -240,8 +245,9 @@
     #heli .split>div:first-child{order:2}
     #scene{max-height:48svh;margin:0 auto}
     .real{max-width:none;aspect-ratio:16/10;max-height:30svh;margin:0}
+    .ig{max-width:none;margin:28px 0 0}
     .real img{object-position:50% 38%}
-    #who .split>div:first-child{order:2}
+    #who .split>div:first-child{order:0}
     #landing{display:none}
     .photo:not(#hero),#cape{display:block;min-height:0;padding:0}
     .photo:not(#hero) .frame{position:relative;inset:auto;height:60vh;height:60svh}
@@ -311,6 +317,10 @@
   html.pdf .real img{transform:none}
   html.pdf #map{max-height:300px}html.pdf #scene{max-height:540px}
   html.pdf .real{max-height:500px}
+  html.pdf .ig{height:auto;background:none;box-shadow:none;border:1px solid rgba(234,242,250,.25);padding:40px 28px}
+  html.pdf .ig iframe{display:none}
+  html.pdf .igfallback{display:block;color:#eaf2fa;text-decoration:none;font-size:18px;line-height:1.6}
+  html.pdf .igfallback b{color:#a9d3ef;font-weight:500}
   html.pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html.pdf .it{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#a9d3ef}
   html.pdf .photo:not(#hero) h2 .it{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#a9d3ef}
@@ -343,7 +353,7 @@
 <!-- 02 black -->
 <section class="slide" id="tagline">
   <div class="inner">
-    <h2><span class="splitw">This winter I'm jumping out of a helicopter over the Swiss Alps,</span><br><span class="splitw it">above a sea of snow-capped peaks.</span></h2>
+    <h2><span class="splitw">This winter I'm jumping out of a helicopter over the Swiss Alps,</span><br><span class="splitw it">above snow-capped peaks and glaciers.</span></h2>
   </div>
 </section>
 
@@ -398,15 +408,15 @@
 <!-- 05 photo -->
 <section class="slide photo tl" id="coast">
   <div class="frame">
-  <div class="bg"><img src="assets/door-alps.jpg" alt="Concept render: Callie sitting in the open door of a helicopter above clouds pooled between snowy peaks" loading="lazy"></div>
+  <div class="bg"><img src="assets/door-alps.jpg" alt="Concept render: Callie sitting in the open door of a helicopter above snow-capped summits" loading="lazy"></div>
   <div class="shade"></div>
   <div class="cover wash"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fill" d="M100 0V100H16C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0Z"/><path class="edge" d="M16 100C25 90 8 78 17 64C26 50 7 38 16 24C22 14 11 7 17 0"/></svg></div>
   <div class="cap">Concept render</div>
   </div>
   <div class="inner">
     <div class="eyebrow r">02 · The door</div>
-    <h2 class="r d1">Above a sea <br><span class="it">of clouds.</span></h2>
-    <p class="line r d2">Sitting in the open door, with the clouds pooled between the peaks right&nbsp;below.</p>
+    <h2 class="r d1">Snow-capped <br><span class="it">summits.</span></h2>
+    <p class="line r d2">Sitting in the open door, with jagged white summits stretching all the way to the&nbsp;horizon.</p>
   </div>
 </section>
 
@@ -467,15 +477,15 @@
   <div class="inner split">
     <div>
       <div class="eyebrow r">Who's jumping</div>
-      <h2 class="r d1">Hi, I'm<br><span class="it">Callie Rounds.</span></h2>
+      <h2 class="r d1">Hi, I'm<br><a class="iglink" href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener"><span class="it">Callie Rounds.</span></a></h2>
       <p class="line r d2">I'm a licensed skydiver, and I'll be filming every second of this to share with my audience.</p>
       <div class="stats r d3">
-        <div class="stat"><b><span data-count="516" data-suffix="K+">516K+</span></b><span>Instagram followers</span></div>
+        <div class="stat"><b><span data-count="514" data-suffix="K">514K</span></b><span>Instagram followers</span></div>
         <div class="stat"><b><span data-count="700" data-prefix="~">~700</span></b><span>Skydives</span></div>
         <div class="stat"><b><span data-count="33">33</span></b><span>Countries filmed in</span></div>
       </div>
     </div>
-    <figure class="real r d2"><img src="assets/real-jump.jpg" alt="Real photo of Callie in freefall beside a skydiving plane" loading="lazy"><span>A real photo from one of my jumps</span></figure>
+    <figure class="ig r d2"><iframe src="https://www.instagram.com/callie.rounds/embed/" title="@callie.rounds on Instagram" loading="lazy" scrolling="yes" allowtransparency="true"></iframe><a class="igfallback" href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">See my videos on Instagram<br><b>@callie.rounds</b></a></figure>
   </div>
 </section>
 
@@ -504,7 +514,7 @@
   <div class="inner">
     <div class="eyebrow r">This winter</div>
     <h2 class="r d1">Be part of<br><span class="it">the jump.</span></h2>
-    <p class="line r d2">A once-in-a-lifetime jump over the Alps, and I'm opening it up to just a few partners. If you'd like to be part of it, I'd love to hear from you.</p>
+    <p class="line r d2">A once-in-a-lifetime project over the Alps, and I'm opening it up to just a few partners. If you'd like to be part of it, I'd love to hear from you.</p>
     <div class="pills r d3"><span>Sunrise exit</span><span>Glacier freefall</span><span>Snowy valley</span><span>Blue hour</span></div>
     <p class="sign r d4"><a class="btn" href="mailto:callierounds@gmail.com?subject=Swiss%20Alps%20skydive">Get in touch</a><span>Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></span></p>
   </div>
